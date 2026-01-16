@@ -37,7 +37,8 @@ function extractValueFromContext(text: string, fieldType: string): string {
     email: [/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/],
     phone: [/\+?1?\s*\(?([0-9]{3})\)?[-.\s]?([0-9]{3})[-.\s]?([0-9]{4})/],
     company: [/company[:\s]+([^,\n]+)/i, /account[:\s]+([^,\n]+)/i],
-    status: [/status[:\s]+([^,\n]+)/i, /(open|closed|converted)/i],
+    status: [/status[:\s]+([^,\n]+)/i, /(open|closed|converted|not started|in progress|completed|waiting|deferred)/i],
+    stage: [/stage[:\s]+([^,\n]+)/i, /(prospecting|qualification|proposal|negotiation|closed won|closed lost)/i],
     source: [/source[:\s]+([^,\n]+)/i, /(web|phone|referral|campaign)/i],
     owner: [/owner[:\s]+([^,\n]+)/i, /assigned[:\s]+([^,\n]+)/i]
   };

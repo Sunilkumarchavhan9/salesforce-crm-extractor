@@ -19,10 +19,12 @@ const TasksTab: FC<TasksTabProps> = ({ data, onDelete, onSync }) => {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
 
-  const statuses = ['Not Started', 'In Progress', 'Completed', 'Waiting on someone else', 'Deferred'];
+  const predefinedStatuses = ['Not Started', 'In Progress', 'Completed', 'Waiting on someone else', 'Deferred'];
+  const extractedStatuses = Array.from(new Set(data.map(t => t.status).filter(Boolean) as string[]));
+  const allStatuses = Array.from(new Set([...predefinedStatuses, ...extractedStatuses]));
 
   const filteredData = data.filter((task) => {
-    const matchesSearch = task.subject?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    const matchesSearch = !searchTerm || task.subject?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       task.assignee?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === 'All' || task.status === statusFilter;
     return matchesSearch && matchesStatus;
@@ -59,7 +61,7 @@ const TasksTab: FC<TasksTabProps> = ({ data, onDelete, onSync }) => {
             className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="All">All Statuses</option>
-            {statuses.map((status) => (
+            {allStatuses.map((status) => (
               <option key={status} value={status}>
                 {status}
               </option>

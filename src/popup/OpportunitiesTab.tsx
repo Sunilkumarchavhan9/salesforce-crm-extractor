@@ -20,10 +20,13 @@ const OpportunitiesTab: FC<OpportunitiesTabProps> = ({ data, onDelete, onSync })
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [stageFilter, setStageFilter] = useState<string>('All');
 
-  const stages = ['Prospecting', 'Qualification', 'Proposal', 'Negotiation', 'Closed Won', 'Closed Lost'];
+  const predefinedStages = ['Prospecting', 'Qualification', 'Proposal', 'Negotiation', 'Closed Won', 'Closed Lost'];
+  const extractedStages = Array.from(new Set(data.map(o => o.stage).filter(Boolean) as string[]));
+  const allStages = Array.from(new Set([...predefinedStages, ...extractedStages]));
+  
   const opportunitiesByStage = useMemo(() => {
     const grouped: Record<string, Opportunity[]> = {};
-    stages.forEach((stage) => {
+    allStages.forEach((stage) => {
       grouped[stage] = [];
     });
     grouped['Other'] = [];
@@ -38,7 +41,7 @@ const OpportunitiesTab: FC<OpportunitiesTabProps> = ({ data, onDelete, onSync })
     });
 
     return grouped;
-  }, [data]);
+  }, [data, allStages]);
 
   const filteredData =
     stageFilter === 'All'
@@ -69,9 +72,9 @@ const OpportunitiesTab: FC<OpportunitiesTabProps> = ({ data, onDelete, onSync })
             className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="All">All Stages</option>
-            {stages.map((stage) => (
+            {allStages.map((stage) => (
               <option key={stage} value={stage}>
-                {stage} ({opportunitiesByStage[stage]?.length || 0})
+                {stage}
               </option>
             ))}
           </select>
